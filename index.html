@@ -177,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <button id="home" title="Chapters">≡</button>
  <div id="title" class="screen"><div class="art" id="titleArt"></div><div class="veil"></div>
   <div class="inner"><h1>Escape From Iran</h1><h2>A FAMILY RECORD</h2>
-   <p>February 11, 1979. A general goes out of a second-floor window with his name on an execution list. Fourteen chapters. Four generations.</p>
+   <p>February 11, 1979. A major general goes out of a second-floor window with his name on an execution list. Fourteen chapters. Four generations.</p>
    <div class="sp"></div>
    <div class="row"><button class="opt" id="cont">Continue</button><button class="opt" id="begin">Begin</button></div>
    <div id="chapters"></div><button id="mute"></button><button id="about">About, privacy and content</button></div>
@@ -4850,7 +4850,7 @@ const ARC={
  memo:()=>arc('words',{dim:.72,label:'A pen. A blank memo form.',words:['the content','of the pamphlet','is political','rather than criminal']}),
  concourse:()=>arc('cross',{label:'Cross the concourse to the desk. Do not stop. Do not look at the man in the camel coat.',back:`<rect width="300" height="420" fill="#aeb7bd"/><rect y="0" width="300" height="150" fill="#c9d0d5"/><rect x="96" y="84" width="108" height="52" fill="#2c3e5a" stroke="#0c0a08"/><rect y="365" width="300" height="55" fill="#9aa3aa"/>`,road:'#8d979e',fig:spr('NAZANIN',{carry:'baby'}),lanes:4,cw:17,cars:[0,1,2,3,4,5].map(i=>d=>`<g transform="scale(${d},1)">${walker({coat:['#4a5560','#6a5a40','#3d4a5a','#7a6a55','#5a2a2a','#2c3e5a'][i],woman:i%3===1,dress:i%3===1,gray:i===2,hat:i===3?'fedora':0,skin:['#e8c3a0','#c99a6c','#8a5a3c'][i%3]},.34)}</g>`)}),
  funeral:()=>arc('cross',{label:'Cross the street. Go in by the side gate, through the kitchen.',back:`<rect width="300" height="420" fill="#8e9199"/><rect y="0" width="300" height="150" fill="#6f6a60"/><rect x="118" y="96" width="64" height="58" fill="#3a2c22" stroke="#0c0a08"/><rect y="365" width="300" height="55" fill="#9a968a"/>`,fig:spr('HADI'),lanes:4,cars:[car('#e9e2d2'),car('#3d5a8a'),car('#b5562f'),trk('#55708a'),car('#2a2623'),car('#d9c27a')]}),
- answer:()=>arc('pong',{dim:.82,label:'General Kamangar. The room is waiting for his answer.',hint:'DRAG LEFT AND RIGHT. RETURN EVERY POINT. FIRST TO THREE.',nolives:1,opp:FG(spr('NGUYEN'),.36),me:FG(spr('HADI'),.38),oname:'NGUYEN',mname:'KAMANGAR'}),
+ answer:()=>arc('pong',{dim:.82,label:'Major General Kamangar. The room is waiting for his answer.',hint:'DRAG LEFT AND RIGHT. RETURN EVERY POINT. FIRST TO THREE.',nolives:1,opp:FG(spr('NGUYEN'),.36),me:FG(spr('HADI'),.38),oname:'NGUYEN',mname:'KAMANGAR'}),
  three:()=>arc('align',{label:'One. Two. Three.',hint:'TAP TO SIGN EACH PAGE AS IT PASSES UNDER THE PEN.',nolives:1,need:3,zw:26,zh:50,speed:.3,gap:560,good:[page()],tool:pen,tly:214,mark:'<g transform="translate(0,-3)">'+sig+'</g>'}),
  toast:()=>arc('swing',{label:'Touch glasses.',target:`<g transform="translate(-9,24)">${glass()}</g><g transform="translate(-9,-30)">${hand(SK,spr('NASER').coat,1)}</g>`,mover:`<g transform="translate(9,24)">${glass()}</g><g transform="translate(9,62)">${hand(SK,spr('HADI').coat)}</g>`,ty:200,amp:80,w:.003,tol:11}),
  nicu:()=>arc('follow',{label:'His hand flat against the glass.',nolives:1,target:'<rect x="-58" y="30" width="116" height="14" rx="3" fill="#c9ced2" stroke="#55708a" stroke-width="1.5"/><rect x="-54" y="10" width="108" height="22" rx="4" fill="#f4f6f7" stroke="#8a97a0" stroke-width="1"/><ellipse cx="-8" cy="16" rx="30" ry="9" fill="#f3d9e2" stroke="#c99aa8" stroke-width="1"/><path d="M-30,14 q20,-8 44,0" stroke="#c99aa8" stroke-width="1" fill="none"/><circle cx="26" cy="12" r="10" fill="#e8bd98" stroke="#a8785a" stroke-width="1"/><path d="M20,4 q6,-6 13,0 q-6,-2 -13,0Z" fill="#f3d9e2"/><path d="M21,13 q2,1.5 4,0 M28,13 q2,1.5 4,0" stroke="#6a4a3a" stroke-width="1" fill="none"/><path d="M24,18 q2,1 4,0" stroke="#a8604a" stroke-width=".9" fill="none"/><circle cx="14" cy="18" r="3" fill="#e8bd98" stroke="#a8785a" stroke-width=".8"/><path d="M33,16 q12,4 18,18" stroke="#e9eef0" stroke-width="1.6" fill="none"/><rect x="-50" y="22" width="18" height="8" fill="#fff" stroke="#8a97a0" stroke-width=".6"/><text x="-41" y="28.5" font-size="5" text-anchor="middle" fill="#334">ARAB</text><path d="M-54,10 Q-54,-30 0,-32 Q54,-30 54,10Z" fill="#dfeef5" opacity=".32" stroke="#7a909c" stroke-width="2"/><circle cx="-30" cy="-4" r="7" fill="none" stroke="#7a909c" stroke-width="1.6"/><circle cx="30" cy="-4" r="7" fill="none" stroke="#7a909c" stroke-width="1.6"/><path d="M-40,-18 Q-20,-28 4,-26" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>',hand:hand(SK,'#e9edf0'),amp:10,amp2:4,need:2600,r:40,cy:190}),
@@ -4898,7 +4898,7 @@ const CH=[
  await timed('ONE FLOOR BELOW',38,38,'s',async()=>{
   await d(`  ~Second floor. Hadi Kamangar, sixty, in full dress uniform, stands at an open window.`);
   i=await cp('A coat hook. A police-issue raincoat.',['Put it on backward. Hide the brass.','Put it on the usual way.']);
-  if(i===1)await d(`~He tears the general’s insignia off his collar.`);
+  if(i===1)await d(`~He tears his major general’s insignia off his collar.`);
   await must(()=>timing('The briefcase against his chest, both hands. The window.',1150),'A bearded man with a rifle reaches the corridor doorway first.');
  },['corridor'],'They reach the second floor before he reaches the window.');
  fx.flash();await scene('fall',null,'pull');for(const ms of [0,340,700,1090,1490,1930])setTimeout(()=>Snd.shot(),ms);box.classList.add('hide');
@@ -5297,11 +5297,11 @@ const CH=[
  await d(`#International Police Academy. February 1968.
  ~Six senior police officers from six countries. On the board: FEAR AS AN INSTRUMENT.
  NGUYEN: Fear works on people who are already afraid.
- INSTRUCTOR: General Kamangar.`);
+ INSTRUCTOR: Major General Kamangar.`);
  await must(()=>ARC.answer(),'The instructor has moved on to the next general.');
  await d(` HADI: Use it on people who are not afraid yet, and you turn them into enemies. You are creating your own opposition.
  HADI: My father was a judge. He said: if people only come to your court out of fear, you have already lost them.
- NGUYEN: Then, General. In Iran, who is not yet afraid.
+ NGUYEN: Then, Major General. In Iran, who is not yet afraid.
  HADI: That is what I am here to understand.`);
  fx.flash();
  await d(``);
@@ -5321,13 +5321,13 @@ const CH=[
  await scene('banquet');
  await d(` GITI^smile: Hadi. Kings and queens from everywhere in the world, and they came to us.
  GITI: No other country could do this.
- DIPLOMAT: General. The villages around here. Are those people eating tonight?
+ DIPLOMAT: Major General. The villages around here. Are those people eating tonight?
  HADI: I don’t know.
  DIPLOMAT: In France we had a dinner like this. In 1788, the year before our revolution.
  GITI: Iran has five thousand years of history, sir. We will be fine.
  HADI: I hope she is right.`);
  await scene('banquet',{aide:1},'push');
- await d(`AIDE: General. I need your signature in three places. It is for the arrests made before the celebration.
+ await d(`AIDE: Major General. I need your signature in three places. It is for the arrests made before the celebration.
  AIDE: The colonel wants several senior officers to sign, so no one name stands alone.
  ~The folder open under the tablecloth. Three pages. He does not read them.`);
  await must(()=>ARC.three(),'The aide is still holding the folder open.');Snd.thunk();
@@ -5359,7 +5359,7 @@ const CH=[
  wear('HADI',UNI);
  Y(1971);Snd.music('tense');await scene('office',{cold:1});
  await d(`#December 1971.
- SECRETARY: General. The file on the students.
+ SECRETARY: Major General. The file on the students.
  SECRETARY: They printed a pamphlet against the Persepolis celebration.
  ~Eighty-seven photographs. Young faces.
  #Recommended charge: subversion.
@@ -5515,7 +5515,7 @@ const CH=[
  ~The Cinema Rex, during the evening film. Four men lock the doors from outside and set the theater on fire.
  ~More than four hundred people burn to death inside.`);
  await scene('office',{cold:1});
- await d(` SECRETARY: General. The streets say SAVAK did it. They say the Shah burned his own people.
+ await d(` SECRETARY: Major General. The streets say SAVAK did it. They say the Shah burned his own people.
  HADI: I have the police file. It was not SAVAK. The men who lit it came from the religious opposition.
  SECRETARY: Will anyone believe the file?
  HADI^grief: No. The country has already decided whom to blame.`);
@@ -5530,7 +5530,7 @@ const CH=[
  await d(`#December 1978.
  ~Begum Sadeghi, sixty, a suitcase at her feet. Giti presses an envelope into her hand.
  GITI: Begum jan. Why didn’t you tell us about your son?
- BEGUM: Your husband is a general, khanom. I did not want to cry in a general’s kitchen.
+ BEGUM: Your husband is a major general, khanom. I did not want to cry in a major general’s kitchen.
  BEGUM^grief: He was nineteen. He was in Jaleh Square on the eighth of September.
  GITI: Black Friday. The day the army fired on the crowd.
  BEGUM: If you are leaving too, tell no one. Burn your letters.
@@ -5564,7 +5564,7 @@ const CH=[
  await title('CHAPTER NINE','The Border','ridge');
  Snd.wind(1);await scene('face',{sweat:1,flat:1});Snd.heart(700);
  await d(`~The wind brings him back. Dust on his glasses. His knees won’t bend anymore.
- ~Every man he was is walking with him now. The boy in the courtroom. The captain at the door with flowers. The general at the window.
+ ~Every man he was is walking with him now. The boy in the courtroom. The captain at the door with flowers. The major general at the window.
  ~Six weeks. Then the mountain is behind him instead of ahead.
  ~On the far side, a Kurd in a turban stands up from behind a rock. He has been watching the slope for days.
  KAKA: Kamangar? I was told to expect you. I had stopped expecting.
@@ -5578,7 +5578,7 @@ const CH=[
  await d(`#The Turkish side of the border, near Van.
  ~Kaka’s stone house. He is a schoolteacher. He pours a glass of tea. Hadi’s hands shake so hard the glass rattles on the saucer.
  #Hadi stayed twenty-three days.
- KAKA: They told me a general was coming. They did not say he would walk.
+ KAKA: They told me a major general was coming. They did not say he would walk.
  HADI: Six weeks. Alone. I had a direction and a mountain.
  KAKA: Now you wait here. The chief of police on this side is a Kurd. A good man. I will bring him to you.
  KAKA: You drank my tea. That makes you my guest. Trust me.`);
@@ -5704,7 +5704,7 @@ const CH=[
  await d(`#San Francisco. Six hours later.
  ~Hadi at the rope barrier. Eight months of waiting. The doors open.`);
  await must(()=>ARC.walk(),'A stranger with a suitcase cuts across her.');Snd.gold();
- await d(`~The general who jumped from a window and walked six weeks through the desert is crying.
+ await d(`~The major general who jumped from a window and walked six weeks through the desert is crying.
  GITI: We are here.
  GITI: We are all here.
  ~Ali’s arms reach for a man he has not seen in eight months.
@@ -5757,7 +5757,7 @@ const CH=[
  HASHEMI: Would you buy it at fifty thousand less.
  HADI: Yes.
  HADI: At today’s price, do not buy it.
- HASHEMI^smile: General. This job is beneath you.
+ HASHEMI^smile: Major General. This job is beneath you.
  HADI: I have given enough orders. Let me count your money.`);
  Y(1982);await scene('study82');
  await d(`#1982. One in the morning.
