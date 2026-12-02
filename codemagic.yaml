@@ -14,7 +14,7 @@ workflows:
         BUNDLE_ID: com.comicbookhistorians.escapefromiran
         APP_VERSION: "1.1"
       node: 22
-      xcode: latest
+      xcode: 26.6          # pinned: the 1.0 build passed on 26.6; Xcode 27 failed to archive
       cocoapods: default
     cache:
       cache_paths:
