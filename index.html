@@ -177,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <button id="home" title="Chapters">≡</button>
  <div id="title" class="screen"><div class="art" id="titleArt"></div><div class="veil"></div>
   <div class="inner"><h1>Escape From Iran</h1><h2>A FAMILY RECORD</h2>
-   <p>February 11, 1979. A major general goes out of a second-floor window with his name on an execution list. Fourteen chapters. Four generations.</p>
+   <p>February 11, 1979. A police major general goes out of a second-floor window. Fourteen chapters. Four generations.</p>
    <div class="sp"></div>
    <div class="row"><button class="opt" id="cont">Continue</button><button class="opt" id="begin">Begin</button></div>
    <div id="chapters"></div><button id="mute"></button><button id="about">About, privacy and content</button></div>
@@ -647,7 +647,7 @@ S.qstreet=()=>svg(sky('#2a2a4a','#8a5a5a','#c98a5a')+oldtown(250,'#2a2230',4,{do
  +f('hadiRain',{x:110,y:610,s:1.35,dir:1,arm:'back'}));
 /* Chapter 5: the office */
 S.teacher=()=>svg(warm({wall:'#7a5a36',floor:'#3f2817',panel:'#5a3b22'})+lamp(70,470,{r:130})+desk(30,540,150)+chair(270,590,-1)+f('suit',{x:268,y:590,s:1.15,pose:'sit',dir:-1,white:1,coat:'#5d5446',glasses:1})+f('hadiNoHat',{x:176,y:596,s:1.3,arm:'fwd'}));
-S.office=(o={})=>svg(warm({wall:'#7a5632',floor:'#3f2817',panel:'#5a3b22',rug:'#6b2f2a'})+win(220,130,110,170,{sky:o.night?'#1c2440':'#d9c79e'})+r(60,150,54,70,'#c79a3e')+r(64,154,46,62,'#3a3d45')+`<circle cx="87" cy="176" r="10" fill="#c99a6c"/>`+f('hadiNoHat',{x:180,y:584,s:1.2,arm:o.phone?'face':'down'})+desk(60,560,240)+lamp(100,508,{r:o.night?170:90,o:o.night?.95:.5})+r(200,494,24,12,'#111','rx="3"')+r(236,494,24,12,'#7a2f2a','rx="3"')+paper(140,490,44,20,-4)+tea(280,506,o.cold));
+S.office=(o={})=>svg(warm({wall:'#7a5632',floor:'#3f2817',panel:'#5a3b22',rug:'#6b2f2a'})+win(220,130,110,170,{sky:o.night?'#1c2440':'#d9c79e'})+(o.bare?r(60,150,54,70,'#8a6640','opacity=".55"'):r(60,150,54,70,'#c79a3e')+r(64,154,46,62,'#3a3d45')+`<circle cx="87" cy="176" r="10" fill="#c99a6c"/>`)+f('hadiNoHat',{x:180,y:584,s:1.2,arm:o.phone?'face':'down'})+desk(60,560,240)+lamp(100,508,{r:o.night?170:90,o:o.night?.95:.5})+r(200,494,24,12,'#111','rx="3"')+r(236,494,24,12,'#7a2f2a','rx="3"')+paper(140,490,44,20,-4)+tea(280,506,o.cold));
 S.interro=()=>svg(r(-40,-40,440,500,'#5a5a52')+[...Array(10)].map((_,i)=>[...Array(12)].map((_,j)=>`<rect x="${-40+j*40+(i%2)*20}" y="${-40+i*30}" width="38" height="28" fill="${(i*7+j*3)%5?'#5e5e56':'#56564e'}" stroke="#46463f" stroke-width="1.2"/>`).join('')).join('')
  +r(-40,300,440,160,'#4a5a52')+r(-40,298,440,4,'#2e3a34')+`<path d="M60,200 q6,40 -2,90 M300,120 q-4,60 4,120" stroke="#3a3a30" stroke-opacity=".4" stroke-width="3" fill="none"/><ellipse cx="290" cy="380" rx="30" ry="50" fill="#2a2a22" opacity=".25"/>`
  +r(-40,460,440,220,'#3a3a36')+[...Array(7)].map((_,i)=>`<path d="M${-40+i*80},460 L${-100+i*100},680" stroke="#2a2a26" stroke-width="1.5"/>`).join('')+`<ellipse cx="130" cy="600" rx="40" ry="10" fill="#1a1a18" opacity=".5"/>`
@@ -736,7 +736,7 @@ S.menlokitchen=(o={})=>svg(cool({wall:'#d6d2c4',floor:'#8d8672'})+win(40,150,90,
 S.birthday=(o={})=>svg(sky('#9fc4e0','#dbe6ec')+r(-40,300,440,380,'#7fa06a')+tree(40,330,1.5)+`<path d="M0,150 Q180,210 360,150" stroke="#3a2a1c" stroke-width="1.5" fill="none"/>`+[40,100,160,220,280,330].map((x,i)=>`<path d="M${x-8},${172+Math.sin(i/5*3.14)*26} l16,0 l-8,18Z" fill="${['#d8443c','#f2d44a','#3d7abf'][i%3]}"/>`).join('')+table(240,520,100,'#e9e2d2',50)+r(270,440,40,30,'#f4eede')+r(288,426,3,14,'#d8443c')+(o.two?f('hadiOld',{x:150,y:600,s:1.4,gray:0,hat:'party',mous2:1,arm:'down',coat:'#a39a86'})+f('ali',{x:232,y:612,s:1.0,dir:-1,arm:'wave',ex:'smile'}):f('hadiOld',{x:150,y:600,s:1.4,gray:0,hat:'party',arm:'down',ex:'smile',coat:'#a39a86'})+f('ali',{x:236,y:612,s:1.0,dir:-1,arm:'wave',ex:'smile'}))+f('naz',{x:40,y:620,s:1.1,arm:'reach'}));
 S.ins=()=>svg(cool({wall:'#c9cdc6',floor:'#7d7f78'})+r(40,130,60,80,'#2c3e5a')+r(44,134,52,24,'#b3202a')+table(90,560,180,'#8a8272',50)+paper(150,500,60,10,2,'#e9e2d2')+f('hadiOld',{x:70,y:620,s:1.25,pose:'sit',gray:0,arm:'table',coat:'#5d5a55'})+f('woman',{x:290,y:620,s:1.2,pose:'sit',dir:-1,scarf:null,glasses:1,coat:'#6a737a',hair:'#8a6a45',arm:'table'}));
 S.carpark=(o={})=>svg(sky('#e0c690','#e9d6b0','#c9b08a')+skyline(360,'#8d8672',27,{h:60})+r(-40,360,440,320,'#6a6a66')+car(180,560,'#7a8a8a',2.6)+(o.solo?f('mehdiCiv',{x:176,y:544,s:.62,sil:'#1c1c22'}):f('hadiOld',{x:150,y:544,s:.62,gray:0,sil:'#1c1c22'})+f('giti',{x:206,y:544,s:.6,sil:'#1c1c22',dir:-1})));
-S.den=(o={})=>svg(warm({wall:'#b9a58c',floor:'#6b5a45',rug:'#5b6a7a'})+lamp(60,400,{r:150})+r(210,150,120,200,'#5b3d24')+[0,1,2,3].map(i=>r(216,160+i*46,108,36,'#3a2416')+[0,1,2,3,4,5].map(j=>r(220+j*17,164+i*46,13,30,['#7a2f2a','#2a3a5a','#5b6a3a','#8a6a2c'][(i+j)%4])).join('')).join('')+r(100,480,80,90,'#7a6a55','rx="10"')+f('hadiOld',{x:140,y:580,s:1.25,pose:'sit',glasses:1,arm:'table'})+book(160,520,'#2f5b3c',40,8)+(o.tv?r(230,420,90,60,'#111')+r(236,426,78,48,'#3d7a4a')+`<circle cx="275" cy="450" r="3" fill="#fff"/>`:'')+(o.giti?f('gitiOld',{x:290,y:600,s:1.2,dir:-1,pose:o.tv?'sit':'stand'}):''));
+S.den=(o={})=>svg(warm({wall:'#b9a58c',floor:'#6b5a45',rug:'#5b6a7a'})+lamp(60,400,{r:150})+r(210,150,120,200,'#5b3d24')+[0,1,2,3].map(i=>r(216,160+i*46,108,36,'#3a2416')+[0,1,2,3,4,5].map(j=>r(220+j*17,164+i*46,13,30,['#7a2f2a','#2a3a5a','#5b6a3a','#8a6a2c'][(i+j)%4])).join('')).join('')+r(100,480,80,90,'#7a6a55','rx="10"')+f('hadiOld',{x:140,y:580,s:1.25,pose:'sit',glasses:1,arm:'table'})+book(160,520,'#2b4236',40,8)+(o.tv?r(230,420,90,60,'#111')+r(236,426,78,48,'#3d7a4a')+`<circle cx="275" cy="450" r="3" fill="#fff"/>`:'')+(o.giti?f('gitiOld',{x:290,y:600,s:1.2,dir:-1,pose:o.tv?'sit':'stand'}):''));
 S.care=()=>svg(cool({wall:'#d2d8d6',floor:'#8d979e'})+win(230,150,90,110,{sky:'#f0e6c4'})+glow(275,200,150,.45)+bed(60,540,220,'#f4f7f9')+`<path d="M112,512 Q150,494 200,500 Q250,498 278,510 L278,526 L112,526Z" fill="#e4e9ec" stroke="#b9c2c8"/><path d="M150,503 q4,10 0,22 M200,500 q4,12 0,25 M244,502 q4,10 0,23" stroke="#b9c2c8" fill="none"/><path d="M106,512 Q118,500 136,504 L132,518 L108,520Z" fill="#dfe5ec" stroke="#b9c2c8"/><g transform="translate(96,500) rotate(-78) scale(.5)">${A.head({coat:'#dfe5ec',plain:1,bald:1,white:1,old:1,vold:1,glasses:0,skin:'#c99a6c'},'shut')}</g><path d="M150,506 q20,-8 44,2" stroke="#c99a6c" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="196" cy="508" rx="6" ry="4.5" fill="#c99a6c" stroke="#2a1c12" stroke-width=".8"/>`+r(30,470,26,60,'#8a8f94','rx="2"')+r(34,440,4,34,'#b9c2c8')+r(26,432,22,10,'#e9eef2','rx="3"')+chair(300,590,-1,'#8a8272')+f('gitiOld',{x:296,y:590,s:1.15,pose:'sit',dir:-1,arm:'table'}));
 S.grave=()=>svg(sky('#c9d6e0','#e6e9e4')+mountains(320,'#a9b8a0',31,40)+r(-40,320,440,360,'#7f9a6a')+`<path d="M110,470 L250,470 L262,520 L98,520Z" fill="#5a4330"/>`+tree(60,470,.5,{col:'#4f7f45'})+crowd(430,7,'#1c1c22',41,{s:.7})+`<g transform="translate(292,520)"><path d="M-4,0 L-12,-70 M4,0 L12,-72 M0,0 L0,-80" stroke="#3d6b3a" stroke-width="3"/><path d="M-16,0 L16,0 L10,-26 L-10,-26Z" fill="#e9e2d2" stroke="#8a8272"/><rect x="-8" y="-18" width="16" height="9" fill="#fff" stroke="#8a8272" stroke-width=".6"/>${[[-14,-74],[13,-76],[0,-86],[-7,-60],[8,-58],[-20,-56],[20,-60],[0,-68]].map(([a,b])=>`<path d="M${a},${b} q-7,-10 0,-16 q7,6 0,16Z M${a},${b} q-10,-4 -9,-12 q8,0 9,12Z M${a},${b} q10,-4 9,-12 q-8,0 -9,12Z" fill="#fbf8ee" stroke="#cfc6b0" stroke-width=".6"/><circle cx="${a}" cy="${b-6}" r="1.6" fill="#e0b85a"/>`).join('')}</g>`+f('gitiOld',{x:150,y:612,s:1.25,coat:'#111',carry:'book',arm:'fwd'})+f('alex',{x:240,y:616,s:1.3,dir:-1,coat:'#1c1c22'}));
 /* Chapter 12: 2001 */
@@ -745,7 +745,7 @@ S.stairwell=()=>svg(r(-40,-40,440,720,'#5d6a72')+win(200,120,120,200,{sky:'#2a3a
 S.aptnight=()=>svg(r(-40,-40,440,720,'#22262e')+win(210,120,110,170,{sky:'#1a2230',inner:[0,1,2].map(i=>r(224+i*30,200,18,12,'#b3202a')+r(224+i*30,200,8,6,'#2c3e5a')).join('')})+f('alex',{x:170,y:566,s:1.2,coat:'#4a5560'})+desk(40,540,200)+lamp(70,488,{r:170})+paper(110,470,90,22,-3));
 S.gitikitchen=()=>svg(warm({wall:'#d9c9a4',floor:'#7a6a55'})+win(40,150,100,100,{sky:'#b9d0de'})+r(200,430,160,40,'#d9d2c2')+r(200,470,160,150,'#8a7a66')+samovar(250,430)+table(80,560,160,'#8a6a45',50)+tea(130,510)+tea(190,510)+f('alex',{x:60,y:620,s:1.25,pose:'sit',arm:'table',coat:'#4a5560'})+f('gitiOld',{x:270,y:620,s:1.2,pose:'sit',dir:-1,arm:'table'}));
 /* Chapters 13 and 14: Sacramento */
-S.study=(o={})=>svg(warm({wall:'#5a4a3a',floor:'#2f2418'})+win(220,130,110,150,{sky:o.day?'#e6c98a':'#2a2a4a'})+r(40,150,130,26,'#3a2416')+book(90,150,'#2f5b3c',14,44)+(o.empty?'':f('alex',{x:206,y:586,s:1.2,arm:o.phone?'face':'down',glasses:1}))+desk(30,560,300,'#4a2f1b')+lamp(70,508,{r:190})+book(110,508,'#2f5b3c',46,10)+r(170,484,34,24,'#d9cfb8')+r(174,488,26,16,'#6a655a')+paper(214,486,40,22,-4,'#f0e2b4')+r(264,488,40,20,'#c9b08a')+(o.photo?r(150,440,30,36,'#c79a3e')+r(153,443,24,30,'#9fc4e0'):'')+tea(318,508,o.cold)+(o.max?f('max',{x:320,y:620,s:.95,dir:-1}):''));
+S.study=(o={})=>svg(warm({wall:'#5a4a3a',floor:'#2f2418'})+win(220,130,110,150,{sky:o.day?'#e6c98a':'#2a2a4a'})+r(40,150,130,26,'#3a2416')+book(90,150,'#2b4236',14,44)+(o.empty?'':f('alex',{x:206,y:586,s:1.2,arm:o.phone?'face':'down',glasses:1}))+desk(30,560,300,'#4a2f1b')+lamp(70,508,{r:190})+book(110,508,'#2b4236',46,10)+r(170,484,34,24,'#d9cfb8')+r(174,488,26,16,'#6a655a')+paper(214,486,40,22,-4,'#f0e2b4')+r(264,488,40,20,'#c9b08a')+(o.photo?r(150,440,30,36,'#c79a3e')+r(153,443,24,30,'#9fc4e0'):'')+tea(318,508,o.cold)+(o.max?f('max',{x:320,y:620,s:.95,dir:-1}):''));
 S.davood=()=>svg(warm({wall:'#6a5a48',floor:'#3a3026'})+r(40,130,280,220,'#3a2416')+[0,1,2,3].map(i=>[0,1,2,3,4,5,6,7,8,9,10,11,12].map(j=>r(46+j*21,138+i*54,16,44,['#7a2f2a','#2a3a5a','#5b6a3a','#8a6a2c','#4a4036'][(i*3+j)%5])).join('')).join('')+lamp(290,470,{r:150})+r(110,470,120,110,'#5b2a2a','rx="12"')+f('suit',{x:170,y:590,s:1.3,pose:'sit',gray:1,glasses:1,arm:'face',coat:'#4a4036'}));
 S.garden=(o={})=>svg(sky('#9fc4e0','#f0dca0','#e9c98a')+r(-40,300,440,60,'#b9a07a')+r(-40,360,440,320,'#7fa06a')+r(60,470,240,40,'#6b4a30')+tree(180,480,1.9,{fruit:o.fruit==null?2:o.fruit})+f('alex',{x:80,y:620,s:1.3,glasses:1})+f('max',{x:270,y:620,s:.98,dir:-1,arm:'reach'}));
 S.dinner=()=>svg(warm({wall:'#d9c9a4',floor:'#7a6a55'})+win(110,120,140,130,{sky:'#f0dca0',inner:tree(180,250,.7,{fruit:2})})+glow(180,330,200,.5)+`<path d="M30,470 L330,470 L350,540 L10,540Z" fill="#e9e2d2"/>`+[90,160,230].map(x=>`<ellipse cx="${x}" cy="494" rx="22" ry="7" fill="#c79a3e"/>`).join('')+steam(160,484)+f('alex',{x:50,y:630,s:1.25,pose:'sit',glasses:1})+f('woman',{x:130,y:632,s:1.15,pose:'sit',scarf:null,coat:'#5b6a7a',hair:'#d9b860',skin:'#f0d2b4',hs:'long'})+f('max',{x:230,y:632,s:.95,pose:'sit',dir:-1})+f('kid',{x:310,y:634,s:.8,pose:'sit',dir:-1,woman:1}));
@@ -770,6 +770,7 @@ S.blizzard=()=>svg(night()+mountains(300,'#2a3348',5,90,40)+r(-40,330,440,350,'#
 S.kneel=()=>svg(room('#9a8a6a','#4a3a2a',470,{panel:'#6b5137'})+[40,92,144,196,248,300].map((x,i)=>f('officer',{x,y:560+(i%2)*8,s:1.05,pose:'kneel',hat:null,arm:i==2?'face':'back',ex:i==4?'hard':'fear',blood:i%2,mous:i%3==0})).join('')+f('mil',{x:70,y:650,s:1.5,dir:1})+f('mil',{x:300,y:656,s:1.5,dir:-1,arm:'reach'}));
 S.plane=(o={})=>o.night?svg(sky('#070b18','#111a30','#1c2740')+stars(40)+`<circle cx="290" cy="110" r="22" fill="#e9e6d2" opacity=".85"/>`+plane(190,230,1.5,-10)+`<circle cx="150" cy="246" r="3" fill="#ff5a4a" class="flick"/>`+r(-40,470,440,230,'#0a0f1c')+[[40,520],[90,560],[150,510],[210,580],[260,530],[320,560],[70,610],[180,630],[300,620],[120,540],[240,600]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#ffd98a" opacity=".8"/>`).join('')):svg(sky('#6f9fd0','#bcd6ea','#e9e2d2')+plane(190,210,1.5,-10)+r(-40,400,440,300,'#3d6f9a')+oldtown(400,'#8d98a0',44,{dome:'#7d8890',h:30,dx:110})+oldtown(400,'#99a3aa',45,{dome:'#7d8890',h:20,dx:260})+[430,470,520,580].map((y,i)=>`<path d="M${-20+i*40},${y} q30,-6 60,0 t60,0 t60,0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>`).join(''));
 S.cadet=(o={})=>svg(o.desk?room('#6a5a48','#3a3026')+lamp(90,470,{r:170})+desk(40,540,220)+paper(120,470,60,18,-3)+r(210,440,26,32,'#c79a3e')+r(213,443,20,26,'#b7a98a')+f('hadiNoHat',{x:160,y:580,s:1.2,ex:'smile'}):sky('#f0e2b4','#e6c98a','#c9a56b')+r(-40,330,440,60,'#b99a6a')+r(60,250,240,90,'#c9b08a')+r(170,200,3,60,'#3a2a1c')+`<path d="M173,202 l40,8 l-40,10Z" fill="#3d7a4a"/>`+r(-40,390,440,300,'#d6bb8a')+f('hadi',{x:120,y:580,s:1.25,arm:'face'})+[200,250,300].map(x=>f('officer',{x,y:560,s:1.05,dir:-1})).join(''));
+S.trial53=(o={})=>svg(room('#c9bfa6','#4f3b28',470)+win(40,130,70,120,{sky:'#e6dcc0'})+win(250,130,70,120,{sky:'#e6dcc0'})+glow(180,200,180,.35)+r(150,150,60,74,'#c79a3e')+r(155,155,50,64,'#3a3d45')+`<circle cx="180" cy="180" r="11" fill="#c99a6c"/>`+[100,180,260].map((x,i)=>f('suit',{x,y:404,s:.9,mous:1,gray:i!==1,coat:'#4a4a3a',uni:1})).join('')+r(30,330,300,14,'#3a2416')+r(36,344,288,92,'#5b3d24')+r(40,348,280,6,'#000','opacity=".2"')+paper(90,322,30,8,-3)+paper(210,320,30,8,4)+f('suit',{x:250,y:606,s:1.15,bald:1,white:1,old:1,vold:1,coat:'#6a6a62',long:1,dir:-1,ex:o.mx||'hard'})+f('suit',{x:96,y:612,s:1.25,mous:1,coat:'#55553f',uni:1,arm:'wave'})+`<g transform="translate(${o.bx||104},${o.by||430}) rotate(-12)">${book(0,0,'#2b4236',40,11)}</g>`);
 S.tehran53=(o={})=>svg(sky('#d9c08a','#c98a5a','#7a4a3a')+tehran(330,52,{col:'#6b5340',mt:'#a08a70',snow:0,h:52,trees:'#4a5a34'})+smoke(90,180,1.3)+fire(90,330,1.4)+r(-40,330,440,350,'#6b5a45')+truck(250,440,'#4a4a3a',1.5,-1)+`<path d="M60,330 v-120 M300,330 v-140" stroke="#2a1d12" stroke-width="3"/>`+iflag(60,212,46,30)+iflag(300,192,46,30)+(o.arrest?car(290,560,'#4a4a3a',1.5,-1,'rover')+f('mil',{x:96,y:612,s:1.2,beard:0,mous:1,hat:'peaked',coat:'#5a5a44',carry:null,arm:'fwd'})+f('suit',{x:160,y:612,s:1.15,bald:1,white:1,old:1,vold:1,coat:'#6a6a62',long:1,pose:'walk',ex:'grief'})+f('mil',{x:224,y:612,s:1.2,beard:0,mous:1,hat:'peaked',coat:'#5a5a44',dir:-1,arm:'fwd'}):crowd(520,10,'#1c1612',9,{s:.9,up:1})+crowd(600,8,'#120d09',17,{s:1.1,up:1,rifles:1})));
 S.promo=()=>svg(warm({wall:'#7a2f2a',floor:'#3f2817',rug:'#c79a3e'})+[30,90,270,330].map((x,i)=>r(x,150,3,300,'#3a2a1c')+iflag(x+3,156,46,32)).join('')+glow(180,300,200,.5)+f('officer',{x:120,y:580,s:1.3,arm:'fwd',gray:1,old:1,hat:null})+f('hadi',{x:236,y:584,s:1.35,dir:-1,arm:'fwd',ex:'hard'})+glow(40,520,60,.9,'cold'));
 S.tourism=()=>svg(room('#d9cfb8','#6b5a45',470)+win(230,150,100,130,{sky:'#c9d6e0',inner:tehran(280,61,{col:'#9a9488',mt:'#b9bec4',h:40})})+[30,100].map((x,i)=>r(x,150,56,80,['#c9844a','#3d6f9a'][i],'stroke="#17110c"')+r(x+6,210,44,12,'#efe6cf')).join('')+desk(60,560,200)+r(120,470,56,36,'#2a2623')+paper(132,452,32,22,0)+f('naz',{x:160,y:600,s:1.25,arm:'table'})+door(290,470,60,210,'#4a3524',1)+f('woman',{x:318,y:600,s:1.2,dir:-1,scarf:null,coat:'#6a4a5a',carry:'book'}));
@@ -777,7 +778,7 @@ S.kitchen79=(o={})=>svg(warm({wall:'#d9c9a4',floor:'#7a6a55'})+win(40,150,110,11
 S.curtain=()=>svg(cool({wall:'#aab3ba',floor:'#5d6a72'})+win(200,130,120,200,{sky:'#1a2230'})+`<path d="M190,120 L250,120 Q232,280 236,420 L186,420Z" fill="#c9c2b0" stroke="#17110c"/><path d="M186,410 L236,410" stroke="#f2c84a" stroke-width="3"/>`+glow(212,410,60,1)+lamp(60,470,{r:120,o:.6})+chair(140,590,1)+f('giti',{x:142,y:590,s:1.2,pose:'sit',arm:'reach'})+f('hadiCiv',{x:300,y:604,s:1.3,dir:-1,coat:'#55504a',arm:'face',ex:'grief'}));
 S.realty=()=>svg(cool({wall:'#d6d2c4',floor:'#8d8672'})+win(30,150,90,90,{sky:'#b9d0de'})+r(200,150,120,70,'#efe6cf','stroke="#17110c"')+desk(120,560,200,'#8a6a45')+paper(180,496,60,12,2)+r(250,490,30,18,'#3a3a3a')+f('hadiOld',{x:230,y:590,s:1.2,glasses:1,arm:'table',coat:'#efe9dc'})+f('suit',{x:70,y:604,s:1.25,coat:'#6a5a48',mous:1,arm:'fwd'}));
 S.study82=()=>svg(r(-40,-40,440,720,'#2a2630')+room('#4a4650','#2a2630',470)+lamp(120,470,{r:200})+table(50,560,200,'#8a6a45',50)+book(90,510,'#7a2f2a',50,10)+book(150,510,'#2a3a5a',40,8)+paper(200,500,40,10,6)+tea(70,510,1)+f('mehdiCiv',{x:150,y:600,s:1.2,coat:'#d9d2c2',shirt:1,arm:'table'})+door(280,470,60,210,'#3a2a1c',1)+f('naz',{x:308,y:600,s:1.2,dir:-1,coat:'#8d7f9a'}));
-S.kitchen60=()=>svg(warm({wall:'#d9c9a4',floor:'#7a6a55'})+win(40,150,110,110,{sky:'#f0e6c4'})+glow(95,205,170,.5)+table(90,560,190,'#8a6a45',50)+book(120,510,'#2f5b3c',52,12)+paper(190,500,50,10,-4)+tea(254,510)+f('giti',{x:190,y:604,s:1.3,arm:'table',coat:'#6a5f7a'}));
+S.kitchen60=()=>svg(warm({wall:'#d9c9a4',floor:'#7a6a55'})+win(40,150,110,110,{sky:'#f0e6c4'})+glow(95,205,170,.5)+table(90,560,190,'#8a6a45',50)+book(120,510,'#2b4236',52,12)+paper(190,500,50,10,-4)+tea(254,510)+f('giti',{x:190,y:604,s:1.3,arm:'table',coat:'#6a5f7a'}));
 S.hassan53=()=>svg(room('#c9bb98','#5a4a3a',480)+win(232,140,100,110,{sky:'#f0dca0'})+r(20,150,150,70,'#e9e2d2')+`<text x="95" y="182" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#2a2623" letter-spacing="1">PARS-E AZAD</text><path d="M34,196 h122 M34,206 h122" stroke="#55504a" stroke-width="2"/>`+desk(60,540,180)+r(110,456,54,32,'#1c1612')+paper(120,434,32,24,0)+f('suit',{x:150,y:600,s:1.25,coat:'#e6e0d2',legs:'#2a2623',shirt:1,mous:1,arm:'table',pose:'sit',born:1924})+f('suit',{x:292,y:606,s:1.25,coat:'#5d5446',gray:1,mous:1,dir:-1,arm:'hold'})+tea(262,470));
 S.permit=()=>svg(r(-40,-40,440,720,'#3a2416')+lamp(60,240,{r:260})+paper(50,170,260,350,2)+`<g transform="rotate(2 180 345)" font-family="Georgia,serif" fill="#2a2623"><text x="180" y="214" text-anchor="middle" font-size="13" letter-spacing="2">NATIONAL POLICE</text><text x="180" y="234" text-anchor="middle" font-size="10" letter-spacing="1">COMMERCIAL PERMITS</text><path d="M76,246 h208" stroke="#2a2623"/><text x="76" y="276" font-size="11">Applicant: ARAB, Hassan</text><text x="76" y="298" font-size="11">Occupation: Publisher</text><text x="76" y="320" font-size="11">Purpose: Cabarets (3)</text><text x="76" y="342" font-size="11">Tehran · Shiraz · Isfahan</text><path d="M76,440 h120" stroke="#2a2623"/><path class="thread" d="M84,434 q14,-22 26,-4 t22,-6 t20,4 q10,-12 22,2" stroke="#1f2a55" stroke-width="2.2" fill="none"/><text x="76" y="456" font-size="8">Approved, Vice-Chief</text></g>`+stampMark(236,410,'APPROVED','#a3271f',-8),'');
 S.rex=()=>svg(sky('#1a0e0c','#5a1e10','#c8551e')+r(-40,470,440,230,'#1c1410')+r(60,170,240,300,'#2a1c16')+r(48,150,264,26,'#3a2a22')+`<text x="180" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#e8c9a0" letter-spacing="6">CINEMA REX</text>`+[96,180,264].map(x=>r(x-24,330,48,140,'#0c0806')+`<path d="M${x-24},330 L${x+24},470 M${x+24},330 L${x-24},470" stroke="#6a5a48" stroke-width="5"/>`).join('')+[90,150,210,270].map(x=>r(x-16,214,32,44,'#ff9a3a')+glow(x,236,40,.8,'fire')).join('')+fire(100,180,1.8)+fire(190,160,2.2)+fire(270,184,1.7)+smoke(120,110,1.8)+smoke(230,90,2)+crowd(600,9,'#0c0806',23,{s:1,up:1}));
@@ -4878,7 +4879,7 @@ async function album(k){const L=PHOTOS[k];if(!L||TEST.auto)return;const el=$('#a
 const Y=y=>SC.$year(y);
 const WHOM={HADI:'hadi',GITI:'giti',AHMAD:'ahmad',NAZANIN:'naz',MEHDI:'mehdi',NASSER:'naser',ALI:'alex',ALEX:'alex',MAX:'max',FAKHRI:'fakhri',PARVIZ:'parviz',BAHRAM:'bahram'};
 const W={woman:1,skin:'#d6ab7e'},LT={skin:'#e8c3a0'};
-const BASE={GUIDE:{coat:'#4a4036',plain:1,young:1,mous:1},SMUGGLER:{coat:'#3d3a33',plain:1,mous:1,gray:1},HADI:{coat:'#1f2636',mous:1},GITI:{...W,coat:'#2f2a36'},AHMAD:{coat:'#15130f',beard:1},NAZANIN:{...W,coat:'#24283a'},MEHDI:{coat:'#e9edf0',plain:1,mous:1},NASSER:{coat:'#2a2623',mous:1,bald:1,white:1},ALI:{coat:'#4a5560',plain:1},ALEX:{coat:'#4d5a52',plain:1},MAX:{coat:'#b5562f',plain:1},FAKHRI:{woman:1,scarf:'#55504a',coat:'#3d3a33'},
+const BASE={LAWYER:{coat:'#55553f',mous:1},GUIDE:{coat:'#4a4036',plain:1,young:1,mous:1},SMUGGLER:{coat:'#3d3a33',plain:1,mous:1,gray:1},HADI:{coat:'#1f2636',mous:1},GITI:{...W,coat:'#2f2a36'},AHMAD:{coat:'#15130f',beard:1},NAZANIN:{...W,coat:'#24283a'},MEHDI:{coat:'#e9edf0',plain:1,mous:1},NASSER:{coat:'#2a2623',mous:1,bald:1,white:1},ALI:{coat:'#4a5560',plain:1},ALEX:{coat:'#4d5a52',plain:1},MAX:{coat:'#b5562f',plain:1},FAKHRI:{woman:1,scarf:'#55504a',coat:'#3d3a33'},
  PARVIZ:{coat:'#4a2f1c',plain:1},BAHRAM:{coat:'#e6e0d2',plain:1},BAKHTIAR:{coat:'#1f2636',uni:1,hat:'peaked'},CORPORAL:{coat:'#1f2636',uni:1,hat:'peaked'},HOMAYOUN:{coat:'#3d4a5a',mous:1,hs:'wave',glasses:'rimless'},MAHMOOD:{coat:'#4a4036',mous:'thin',recede:1,gray:1,old:1},DRIVER:{coat:'#4a4036',mous:1,stub:1,plain:1},KAKA:{coat:'#6a5a40',mous:1,hat:'turban',plain:1},CHIEF:{coat:'#3d4a44',mous:1,gray:1,plain:1},NASSIRI:{coat:'#2a2f24',uni:1,hat:'peaked',mous:1,gray:1,old:1},QADIRI:{coat:'#6a6a62',bruise:1,plain:1},ASADI:{coat:'#1f2636',uni:1,mous:1},OFFICER:{coat:'#2c3e5a',...LT,hair:'#6b4a2a'},
  WIDOW:{woman:1,scarf:'#2a2630',coat:'#4a4250',bruise:1},'OLD WOMAN':{woman:1,scarf:'#3a3340',coat:'#3a3340',old:1,vold:1,white:1},KARIM:{coat:'#5a4a36',mous:1,beard:1,plain:1},ASAD:{coat:'#6a6650',uni:'50',mous:'thin',hs:'wave',gray:1,old:1},PARICHEHR:{...W,coat:'#6a4a5a'},TEACHER:{coat:'#5d5446',white:1,old:1,vold:1,glasses:1},CLERK:{coat:'#4a4a44',mous:1,plain:1},MERCHANT:{coat:'#5a4a36',mous:1,beard:1,gray:1},'OLD BAKER':{coat:'#e9e2d2',white:1,beard:1,old:1,plain:1},SECRETARY:{...W,coat:'#4a4250'},MOTHER:{woman:1,scarf:'#0c0c0e',coat:'#0c0c0e',old:1},
  INSTRUCTOR:{coat:'#2c3e5a',gray:1,old:1,...LT},BULLY:{coat:'#b5562f',kid:1,plain:1,hair:'#c9a35a',...LT},ATTENDING:{coat:'#f4f7f9',gray:1,old:1,plain:1,...LT},NGUYEN:{coat:'#2a2623',skin:'#d9b48a'},DIPLOMAT:{coat:'#1f2a44',gray:1,...LT},AIDE:{coat:'#22262e'},HASHEMI:{coat:'#1f2636',uni:1},BOY:{coat:'#4b5563',kid:1,plain:1},MONIR:{...W,coat:'#6a4a5a'},BEGUM:{woman:1,scarf:'#2a2630',coat:'#4a4250',old:1,gray:1},MAHNAZ:{...W,coat:'#7a6a55'},'MR. UMGERT':{coat:'#6a737a',white:1,beard:1,old:1,plain:1,...LT},'MRS. UMGERT':{woman:1,coat:'#8a9aa8',white:1,old:1,...LT},ARDIZON:{coat:'#3a342c',hat:'fedora'},EXAMINER:{woman:1,coat:'#6a737a',hair:'#8a6a45',glasses:1,...LT},PATIENT:{woman:1,coat:'#c9b8c8',white:1,old:1,vold:1,...LT},DAVOOD:{coat:'#4a4036',white:1,old:1,glasses:1},SALEH:{coat:'#5d5446',gray:1,mous:1},HASSAN:{coat:'#e6e0d2',mous:1,plain:1},TARANEH:{...W,coat:'#6a4a5a'},FARZIN:null,JUDGE:{coat:'#15130f',gray:1,old:1,mous:1},VOICE:null,RADIO:null};
@@ -4929,13 +4930,13 @@ const CH=[
  await scene('carride');
  await must(()=>ARC.taxi(),'The taxi is stopped at a barricade. Men with rifles look in.');
  await d(`DRIVER: Where.
- HADI: Niavaran.
+ HADI: Amirabad.
  DRIVER: That is out of my way. Get in anyway.
  ~Side streets. Smoke over a ministry. Neither man speaks.`);
  i=await c('HADI',['“Your name.”','Close his eyes again.'],9);R.driver=i;
  if(i!==0)await d(` HADI: Your name.`);
  await d(`DRIVER: Better you do not know it.
- DRIVER: If anyone asks, I drove a stranger to Niavaran. That is all.`);
+ DRIVER: If anyone asks, I drove a stranger to Amirabad. That is all.`);
  await scene('lane');
  await d(` DRIVER: Walk from here.
  DRIVER: Years ago you got my brother out of jail. Tonight I did nothing. I was never here.`);
@@ -4946,24 +4947,34 @@ const CH=[
  await d(`~She strips the tunic off him and hangs it behind the civilian jackets.`);
  await ARC.glass();
  await d(`~Their hands meet around it. Neither speaks.`);
+ wear('HADI',UNI);await scene('office',{bare:1,cold:1});
+ await d(`#Two days later.
+ ~He puts the uniform back on and goes to work. The country still needs police. Someone has to keep order.
+ GITI: They will know your face, Hadi.
+ HADI: I have served the people of Iran for forty years. If they want a different government, I will serve them under that one.`);
+ await d(`#February 15, 1979.
+ ~The radio. Four generals shot on the roof of the Refah School. One of them ran the police before him.
+ ~He does not go back to the office.`);
+ wear('HADI',{coat:'#e6e0d2',mous:1,plain:1});
  Snd.music('tense');fx.shake();await scene('knock');Snd.step();Snd.step();Snd.step();
  await d(`#9:12 p.m.
  ~Three raps at the back door.
  VOICE: Giti-joon. It’s Homayoun.
- HOMAYOUN: Uncle. They have the list.
+ HOMAYOUN: Uncle. There is a new list.
  HADI: Which list, nephew.
- HOMAYOUN: The execution list. It was read out at Qasr Prison this afternoon.
- HOMAYOUN: Your name is on it, Uncle. So is General Nassiri of the secret police. So are nineteen others.
- HOMAYOUN: You cannot stay here. My mother’s house is empty. You go there tonight. After that we move you every two days.
- HOMAYOUN: Until we get you out.`);
+ HOMAYOUN: Senior officers. The ones they mean to shoot next. Your name is on it.
+ HADI^anger: I was loyal to my country. I am not loyal to men who shoot people on rooftops.
+ HOMAYOUN: Then do not give them the chance. You cannot sleep here.
+ HOMAYOUN: We have rented an apartment under another name. You go there tonight.`);
  wear('HADI',{coat:'#55504a',mous:1,stub:1,plain:1});
  await scene('saferoom');
- await d(`~A small room. A kerosene heater. His sister Fakhrazam sets down rice and yogurt.
- ~A second room. A third. A fourth.`);
+ await d(`~A rented apartment. A kerosene heater. His sister Fakhrazam sets down rice and yogurt.
+ ~A second apartment. A third. A fourth. Two months of rented rooms.`);
  await scene('saferoom',{five:1});
- await d(`~In the fifth he holds a three-month-old baby. Ali. Nazanin beside him. Mehdi watching the door.`);
+ await d(`~In the fifth he holds his grandson Ali, five months old. Nazanin beside him. Mehdi watching the door.`);
  await scene('mapkitchen');
  await d(`~A night kitchen. A map. One oil lamp.
+ HADI: They are killing every senior officer they find. I cannot stay in my own country.
  MAHMOOD: You cannot fly. They are checking faces at every station. There is one way left. The Kurds will take you over the border.
  HADI: On foot. West, toward Turkey.
  MAHMOOD: Our father was born out there. If anyone can walk out that way, you can.
@@ -4977,7 +4988,7 @@ const CH=[
  MAHMOOD: So has Giti. Once you are out, they follow you.`);
  Snd.music('tense');await scene('ransack');
  await d(`#The next morning.
- ~The Niavaran house, wrecked. Drawers pulled. Books across the floor.
+ ~The Amirabad house. Men have been through it. What they could carry is gone. The rest is broken.
  ~His daughter Nazanin, twenty-three, in a dark coat, Ali on her hip.`);
  const sp=[{x:60,y:200,t:'The clock has stopped at an angle against the wall.'},{x:150,y:520,t:'Her mother’s embroidery thread, scattered on the floor.'},{x:176,y:166,t:'A broken picture frame, face down.'},{x:288,y:380,t:'',ok:1}];
  for(;;){const k=await find('She picks her way through the house.',sp);if(sp[k].ok)break;sp[k].done=true;await d('~'+sp[k].t)}
@@ -4998,7 +5009,7 @@ const CH=[
  NAZANIN: Then I do not know where you are.`);
 
  Snd.music('grief');await scene('gardenwindow');
- await d(`~The fourth room again. He moves the curtain one more inch.
+ await d(`~The fourth apartment again. He moves the curtain one more inch.
  ~Below is the next garden. Ahmad Kamangar, ninety-one, in a chair. Homa, past ninety, a hand on his shoulder.
  ~His parents, three meters below. They do not know he is there.`);
  await ARC.palm();
@@ -5134,7 +5145,8 @@ const CH=[
  HADI: No.`);
  Y(1960);wear('GITI',{...W,coat:'#6a5f7a'});await scene('kitchen60');
  await d(`~A year later, a son. Hadi is a chess champion. He names the boy Farzin, after the chess piece.
- ~Four years after that, a daughter. He names her Nazanin. It means kind and pretty.`);
+ ~Four years after that, a daughter. He names her Nazanin. It means kind and pretty.
+ ~On the kitchen table, his father’s green book of collected laws. Hadi reads it while he eats.`);
 }],
 ['Aug 1953','Qazvin, August 1953',async()=>{
  Y(1953);wear('HADI',UNIC);wear('BAHRAM',{coat:'#e6e0d2',plain:1});wear('GITI',{...W,coat:'#6a5f7a'});
@@ -5207,7 +5219,7 @@ const CH=[
  await d(``);
  await scene('qazvin');
  await d(`~Back at the garrison. Forty-five men are in the cells.
- BAKHTIAR: And the editor, Kamangar?
+ BAKHTIAR: And the editor, Rastegar?
  HADI: He was gone when I got there.
  BAKHTIAR: Captain. I never filed his arrest papers. If Tehran asks, I was waiting for your signature.
  HADI: Bakhtiar. Thank you.
@@ -5217,6 +5229,16 @@ const CH=[
  await scene('qstreet',null,'push');
  await d(`~That evening. Giti at the stove, little Farzin at her feet. He stands in the street with the folded page in his pocket.
  #“You were trying so hard to be an officer. I did not want to be the one who explained to you that you had failed.”`);
+ Y(1953);await scene('trial53',null,'push');
+ await d(`#Saltanatabad barracks, Tehran. November 12, 1953.
+ ~Dr. Mosaddeq on trial before a military court.
+ ~A defense lawyer argues over a military law from 1939. He holds up a book.
+ LAWYER: The law that Mr. Ahmad Kamangar collected in this book.`);
+ await scene('qstreet');
+ await d(`~A week later the newspaper reaches Qazvin.
+ HADI: Giti. They are arguing over my father’s book at Mosaddeq’s trial.
+ GITI: Whose side is it on?
+ HADI: Nobody’s. It is the law, written down where anyone can read it.`);
 }],
 ['1962–67','Vice-Chief',async()=>{
  Y(1967);wear('HADI',UNIC);wear('HASHEMI',{coat:'#1f2636',uni:1});
@@ -5243,6 +5265,10 @@ const CH=[
  HADI: It is bread for men. Some of them are criminals. All of them are men.
  ~Three months later the bakery is open. A wife collects the week’s wages.`);
  await ARC.bread();await d(``);
+ Y(1964);await scene('kitchen60');
+ await d(`#Tehran, 1962 to 1966.
+ ~Ahmad is in his seventies and still working. He writes for the Bar Association’s journal: on children old enough to know right from wrong, on the general penal law, on wills.
+ ~When the Shah’s land reform becomes law, Ahmad gathers those laws into a book too. Land reform, the rural cooperatives, insurance for the villages, the guild law. Every amendment in its place.`);
  
  Y(1967);wear('HADI',UNI);await scene('office');
  await d(`#Tehran, 1967.
@@ -5500,8 +5526,8 @@ const CH=[
  await d(`HADI^grief: No, Baba. You cannot travel. Your lungs would not survive it. I will leave and you will stay. We will not see each other again.
  AHMAD: Good. I did not want you to lie.
  AHMAD: Put me in the ground. Plant a pomegranate tree. Once a year, tell someone my name.
- AHMAD: My green book. My book on the law of Iran. When you leave, take it with you.
- ~Before Ahmad’s generation, Iran’s law was scattered. Religious courts, tribal custom and royal decree, different in every province. His book set it down as one modern system.
+ AHMAD: My green book. Collection Number One, the Laws of Iran. How the courts are organized, how a civil case is tried, and fifty-two other laws, each with its latest amendment. When you leave, take it with you.
+ ~Before Ahmad’s generation, Iran’s law was scattered. Religious courts, tribal custom and royal decree, different in every province. His book set it down as one modern system, in one volume a judge could keep on the bench.
  AHMAD: Your wife is more practical than you. Let her handle things.`);
  wear('HADI',{coat:'#e6e0d2',mous:1,plain:1});await scene('sink');
  await d(`~Very late. Giti washing. Hadi drying.
