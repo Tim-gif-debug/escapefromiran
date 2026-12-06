@@ -1,5 +1,5 @@
 # Escape From Iran. Builds the iPhone app on Codemagic's Macs and sends it to TestFlight.
-# The repository holds eight files at its top level: index.html, codemagic.yaml, package.json,
+# The repository holds eleven files at its top level: index.html, codemagic.yaml, package.json,
 # capacitor.config.json, icon.png, splash.png, privacy.html, support.html.
 # The Xcode project is created fresh on every build. Portrait only, full screen, iPhone only.
 workflows:
@@ -12,7 +12,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: com.comicbookhistorians.escapefromiran
-        APP_VERSION: "1.3"
+        APP_VERSION: "1.5"
       node: 22
       xcode: 26.6          # pinned: the 1.0 build passed on 26.6; Xcode 27 failed to archive
       cocoapods: default
@@ -31,6 +31,7 @@ workflows:
           rm -rf www assets
           mkdir -p www assets
           cp index.html www/index.html
+          cp b1.js b2.js b3.js www/
           cp icon.png assets/icon-only.png
           cp icon.png assets/icon.png
           cp splash.png assets/splash.png
