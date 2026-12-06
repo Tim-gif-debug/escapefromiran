@@ -578,7 +578,7 @@ const P={
 Object.assign(P,{officer:{coat:'#1f2636',legs:'#1a2030',hat:'peaked',braidGold:1},doc:{coat:'#f4f7f9',whitecoat:1,legs:'#2a2e36'},kid:{coat:'#8a5a9a',legs:'#2a3a55',s:.8,kid:1,plain:1},hadiBoy:{coat:'#4b5563',legs:'#2a2e36',s:.62,plain:1},ali:{coat:'#d8443c',legs:'#2a3a55',plain:1}});
 for(const k of ['hadiShirt','hadiOld','us'])P[k].shirt=1;for(const k of ['hadiKurd','kurd','mil','boy','alex','max'])P[k].plain=1;P.kurd.sash='#a3562a';P.hadiKurd.sash='#7a4a2a';P.homa.chador='#23202a';
 for(const k in P){delete P[k].gray;delete P[k].white}
-const BORN={hadi:1919.9,giti:1935,ahmad:1888,homa:1889,naz:1955,mehdi:1952,naser:1926,fakhri:1930,alex:1978.9,max:2014,parviz:1924,bahram:1924};
+const BORN={hadi:1919.6,giti:1935,ahmad:1888,homa:1889,naz:1955,mehdi:1952,naser:1926,fakhri:1930,alex:1978.9,max:2014,parviz:1924,bahram:1924};
 const WHO={hadi:'hadi',hadiNoHat:'hadi',hadiCiv:'hadi',hadiShirt:'hadi',hadiRain:'hadi',hadiKurd:'hadi',hadiOld:'hadi',hadiBoy:'hadi',giti:'giti',gitiGown:'giti',gitiYoung:'giti',gitiOld:'giti',ahmad:'ahmad',ahmadOld:'ahmad',homa:'homa',naz:'naz',mehdi:'mehdi',mehdiCiv:'mehdi',naser:'naser',fakhri:'fakhri',alex:'alex',ali:'alex',max:'max'};
 const GRAY={hadi:[54,70],giti:[60,72],ahmad:[44,58],homa:[50,65],naser:[50,68],mehdi:[48,66],naz:[56,74],fakhri:[48,66],alex:[62,78],max:[99,99],parviz:[50,70],bahram:[50,70]};
 let YEAR=1979;
@@ -4937,7 +4937,7 @@ const CH=[
  await d(`~Ground floor. Six officers kneel against a wall. A rifle is cocked.`);
  await scene('corridor',null,'push');let i;
  await timed('ONE FLOOR BELOW',38,38,'s',async()=>{
-  await d(`  ~Second floor. Hadi Kamangar, sixty, in full dress uniform, stands at an open window.`);
+  await d(`  ~Second floor. Hadi Kamangar, fifty-nine, in full dress uniform, stands at an open window.`);
   i=await cp('A coat hook. A police-issue raincoat.',['Put it on backward. Hide the brass.','Put it on the usual way.']);
   if(i===1)await d(`~He tears his major general’s insignia off his collar.`);
   await must(()=>timing('The briefcase against his chest, both hands. The window.',1150),'A bearded man with a rifle reaches the corridor doorway first.');
@@ -4960,7 +4960,7 @@ const CH=[
  await d(`#4:50 p.m.
  ~Gunfire. He is still under the car, a hand on his ribs.`);
  await scene('street',{noHadi:1});
- await d(`~Night. He rolls out, holding his arm. Sixty years old, in a city that is no longer his.`);
+ await d(`~Night. He rolls out, holding his arm. Fifty-nine years old, in a city that is no longer his.`);
  const st=[{x:74,y:330,t:'A car burning at the intersection.'},{x:310,y:330,t:'Young men with red armbands at the corner.'},{x:170,y:470,t:'',ok:1}];
  for(;;){const k=await find('He crouches at the edge of the lot and watches the street.',st);if(st[k].ok)break;st[k].done=true;await d('~'+st[k].t)}
  await scene('street');
@@ -5070,7 +5070,7 @@ const CH=[
  ~No guide. No one to talk to. Only the mountain, and it never gets closer.
  HADI: Don’t sit down, Hadi. If you sit, you won’t get up.
  HADI: Keep walking. Keep refusing.`);
- await d(`~Sixty years old. Six weeks of desert between Tehran and Turkey.
+ await d(`~Fifty-nine years old. Six weeks of desert between Tehran and Turkey.
  ~To keep his legs moving, he goes back. All the way back.`);
  box.classList.add('hide');{const w=stage.querySelector('.art.on .pwrap');if(w)w.classList.add('go')}Snd.heart(900);
  await sleep(TEST.auto?0:2600);Snd.heart(0);for(const l of stage.querySelectorAll('.art'))l.style.transition='opacity 3.2s ease-in-out';
@@ -5127,7 +5127,7 @@ const CH=[
  Snd.music('warm');await scene('flowers');
  await d(`#Tehran, 1950.
  ~A few weeks ago he saw her at a cousin’s house. Today he has come to ask her parents.
- ~Hadi is thirty-two, in civilian clothes, carrying a bouquet. He is terrified.`);
+ ~Hadi is thirty-one, in civilian clothes, carrying a bouquet. He is terrified.`);
  await must(()=>ARC.bell(),'His hand comes away from the bell.');
  await d(`~Giti is fifteen. Her eyes go to the flowers.
  GITI: Captain Kamangar. From my cousin’s house. I am Giti Granpayeh. Granpayeh is my family name.
@@ -5148,7 +5148,7 @@ const CH=[
  await d(`GITI^smile: No.
  HADI: I will not tell her.
  ~Giti hides a very small smile behind her teacup.`);
- await d(` ASAD: Captain. You are seventeen years older than my daughter. Many families have asked for her. We said she was too young.
+ await d(` ASAD: Captain. You are sixteen years older than my daughter. Many families have asked for her. We said she was too young.
  ASAD: Your father married five women.
  ASAD: If you want Giti, promise me you will never take another wife while you have her. Not without her permission.
  HADI: You have my word. I will put it in writing.`);
@@ -5161,13 +5161,13 @@ const CH=[
  JUDGE: Agha. I cannot ask a young man to make this promise. It is against our custom and our religion.
  HADI: I want to make it. Write it down. I will sign it and stamp it.
  JUDGE: Then I will give it a limit. He may not take another wife while he lives with her. For sixty years.
- HADI: I will be ninety-two.
+ HADI: I will be ninety-one.
  ~Giti laughs out loud, in the middle of her own wedding.
  ASAD: We should have done this in better times.
  AHMAD: There are never better times. There is only this time.`);
  wear('HADI',{coat:'#e6e0d2',mous:1,plain:1});wear('GITI',{...W,coat:'#b9a58c'});
  await scene('weddingnight');
- await d(`~That night there are two chairs and a tray of tea. She is fifteen and he is thirty-two.
+ await d(`~That night there are two chairs and a tray of tea. She is fifteen and he is thirty-one.
  GITI: Hadi. I don’t know how to be a wife yet.
  HADI: Then I will tell you what I think is right. And you tell me when I am wrong.
  GITI: My mother says I should tell you about our family.
@@ -5213,7 +5213,7 @@ const CH=[
  ~In Shiraz, Hassan Arab prints the Shah’s return on his front page.`);
  await scene('qazvin');
  await d(`#Qazvin. 150 kilometers northwest.
- ~Hadi is a police captain here, thirty-three. Bakhtiar is his lieutenant.
+ ~Hadi is a police captain here, thirty-four. Bakhtiar is his lieutenant.
  RADIO: ...the army has taken the prime minister’s house. Mosaddeq is finished. Martial law in Tehran...
  BAKHTIAR: Captain. Which side are we on?
  HADI: Whichever side controls the radio by sundown.
@@ -5553,7 +5553,7 @@ const CH=[
 ['1976–79','The Last Year',async()=>{
  Y(1976);wear('HADI',{coat:'#3a3d45',mous:1});wear('AHMAD',{coat:'#6a5f52',beard:1});wear('GITI',{...W,coat:'#2f2a36'});
  await title('CHAPTER EIGHT','The Last Year','dinner76');
- await d(`#November 1976. Hadi’s fifty-seventh birthday.
+ await d(`#August 1976. Hadi’s fifty-seventh birthday.
  ~Ahmad, eighty-eight, at the head of the table.
  AHMAD: My son. Your work was harder than mine. And you did it in harder times.
  AHMAD: You have not failed.
