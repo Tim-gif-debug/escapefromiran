@@ -1,6 +1,7 @@
 # Escape From Iran. Builds the iPhone app on Codemagic's Macs and sends it to TestFlight.
-# The repository holds eleven files at its top level: index.html, codemagic.yaml, package.json,
-# capacitor.config.json, icon.png, splash.png, privacy.html, support.html.
+# Version 1.6 is the Engine Edition. The web files at the top level of the repository are index.html, e4.js (the engine),
+# d1.js to d5.js (the scenery and base figures, in pieces small enough to upload) and the cast/ folder (the people).
+# b1.js to b3.js belong to the older 2D version and are no longer copied into the app.
 # The Xcode project is created fresh on every build. Portrait only, full screen, iPhone only.
 workflows:
   ios-app-store:
@@ -12,7 +13,7 @@ workflows:
     environment:
       vars:
         BUNDLE_ID: com.comicbookhistorians.escapefromiran
-        APP_VERSION: "1.5"
+        APP_VERSION: "1.6"
       node: 22
       xcode: 26.6          # pinned: the 1.0 build passed on 26.6; Xcode 27 failed to archive
       cocoapods: default
@@ -31,12 +32,17 @@ workflows:
           rm -rf www assets
           mkdir -p www assets
           cp index.html www/index.html
-          cp b1.js b2.js b3.js www/
+          cp e4.js d1.js d2.js d3.js d4.js d5.js www/
+          cp -R cast www/cast
           cp icon.png assets/icon-only.png
           cp icon.png assets/icon.png
           cp splash.png assets/splash.png
           cp splash.png assets/splash-dark.png
           test -s www/index.html
+          test -s www/e4.js
+          test -s www/d5.js
+          test -s www/cast/hadi_o.js
+          ls www/cast | wc -l
       - name: Create the iOS project
         script: |
           set -e
