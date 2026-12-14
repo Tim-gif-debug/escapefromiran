@@ -105,3 +105,48 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  android-play:
+    name: Android Google Play build (Escape From Iran)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      android_signing:
+        - uscb_upload_key
+      vars:
+        PACKAGE_NAME: com.comicbookhistorians.escapefromiran
+        ANDROID_APP_NAME: "Escape From Iran"
+        ANDROID_ORIENTATION: portrait
+      node: 22
+      java: 21
+    scripts:
+      - name: Arrange files
+        script: |
+          rm -rf www assets android
+          mkdir -p www assets scripts
+          cp index.html www/index.html
+          cp e4.js d1.js d2.js d3.js d4.js d5.js www/
+          cp -R cast www/cast
+          cp icon.png assets/icon-only.png
+          cp icon.png assets/icon.png
+          cp splash.png assets/splash.png
+          cp splash.png assets/splash-dark.png
+          curl -fsSL https://raw.githubusercontent.com/Tim-gif-debug/uscb-game/android/scripts/android-postadd.js -o scripts/android-postadd.js
+      - name: Install dependencies
+        script: |
+          node -e "const p=require('./package.json');p.dependencies={'@capacitor/core':'^8.5.0','@capacitor/android':'^8.5.0'};p.devDependencies={'@capacitor/cli':'^8.5.0','@capacitor/assets':'^3.0.5'};delete p.scripts;require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+          rm -f package-lock.json
+          npm install
+      - name: Create the Android project
+        script: |
+          npx cap add android
+          node scripts/android-postadd.js
+          npx capacitor-assets generate --android --iconBackgroundColor '#0c0a08' --splashBackgroundColor '#0c0a08' --splashBackgroundColorDark '#0c0a08'
+          npx cap sync android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+      - name: Build the signed app bundle
+        script: |
+          cd android
+          ./gradlew bundleRelease -PversionCode=$BUILD_NUMBER -PversionName=1.0.$BUILD_NUMBER
+    artifacts:
+      - android/app/build/outputs/**/*.aab
