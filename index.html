@@ -181,7 +181,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <div class="sp"></div>
    <div class="row"><button class="opt" id="cont">Continue</button><button class="opt" id="begin">Begin</button></div>
    <div id="chapters"></div><button id="mute"></button><button id="about">About, privacy and content</button></div>
-  <div id="aboutBox" class="hidden"><h3>Escape From Iran</h3><p>A family record in fourteen chapters, adapted from the graphic novel script by Alex Grand. Version 1.6.</p><p><b>CREDITS</b>The portrait of Mirza Aqa Khan Nuri on the wall in the 1950 scene is a Qajar lacquer mirror case in the Khalili Collection of Islamic Art (LAQ 42).</p><p><b>PRIVACY</b>This game collects no personal information. It has no accounts, no advertising, no tracking and no purchases, and it does not use the network. Progress is saved only on this device.</p><p><b>CONTENT</b>This is a true family story set in Iran and the United States between 1933 and 2026, including the 1953 coup and the 1979 revolution. It refers to executions, imprisonment, a death in custody and domestic violence, and it shows a rifle blow and an escape under threat. It is not intended for young children.</p><p><b>HISTORY</b>Public figures of the period are named as they appear in the family record. Some moments are played by hand that the script shows in a single panel.</p><p><b>SOUND</b>Sound can be turned off on the title screen.</p><button class="opt" id="shade">Painted shading: on</button><button class="opt" id="erase">Erase saved progress</button><button class="opt" id="aboutClose">Close</button></div></div>
+  <div id="aboutBox" class="hidden"><h3>Escape From Iran</h3><p>A family record in fourteen chapters, adapted from the graphic novel script by Alex Grand. Version 1.6.1.</p><p><b>CREDITS</b>The portrait of Mirza Aqa Khan Nuri on the wall in the 1950 scene is a Qajar lacquer mirror case in the Khalili Collection of Islamic Art (LAQ 42).</p><p><b>PRIVACY</b>This game collects no personal information. It has no accounts, no advertising, no tracking and no purchases, and it does not use the network. Progress is saved only on this device.</p><p><b>CONTENT</b>This is a true family story set in Iran and the United States between 1933 and 2026, including the 1953 coup and the 1979 revolution. It refers to executions, imprisonment, a death in custody and domestic violence, and it shows a rifle blow and an escape under threat. It is not intended for young children.</p><p><b>HISTORY</b>Public figures of the period are named as they appear in the family record. Some moments are played by hand that the script shows in a single panel.</p><p><b>SOUND</b>Sound can be turned off on the title screen.</p><button class="opt" id="shade">Painted shading: on</button><button class="opt" id="erase">Erase saved progress</button><button class="opt" id="aboutClose">Close</button></div></div>
  <div id="play" class="screen hidden"><div id="stage"><canvas id="gl3"></canvas><div class="art"></div><div class="art"></div><div id="grade"></div><div id="atm"></div><div id="grn"></div></div><div id="album"></div><div id="caps"></div>
   <div id="chapTitle"></div>
   <div class="bar t"></div><div class="bar b"></div><div id="pulse"></div><div id="rt"></div><div id="flash"></div>
@@ -5564,7 +5564,7 @@ const CH=[
  wear('HADI',UNI);wear('GITI',{...W,coat:'#fbf8f0',hat:'veil'});wear('AHMAD',{coat:'#2a2623',beard:1});
  await scene('wedding');
  await d(`#October 14, 1950.
- ~Sixty guests stand in a courtyard around the wedding cloth, with its mirror, candles, sugar cones and honey.`);
+ ~Hadi and Giti sit side by side at the wedding cloth, with its mirror, candles, sugar cones and honey. Sixty guests stand around them in the courtyard.`);
  await ARC.mirror();
  await d(`~They look at each other in the mirror. They are married.
  JUDGE: Agha. I cannot ask a young man to make this promise. It is against our custom and our religion.
@@ -5588,10 +5588,8 @@ const CH=[
  HADI: Amir Kabir was prime minister before him. People say he would have given Iran democracy and real independence.
  HADI: In 1851 Nuri helped bring him down and took his place. After that Iran bent toward the British and the Russians.
  HADI: In 1852 Amir Kabir was killed.
- GITI^hard: My mother never told it that way.
- HADI: Every family tells it its own way. You are not your great-great-grandfather.
- GITI: Are you sorry you married into it.
- HADI: No.`);
+ GITI^smile: I know that version. I am proud of him all the same.
+ ~She says it looking straight at him, and Hadi likes her for it.`);
  Y(1951);wear('GITI',{...W,coat:'#6a5f7a'});await scene('kitchen60',{son:1});
  await d(`~A year later they have a son. Hadi is a chess champion, and he names the boy Farzin after the chess piece.`);
  Y(1955);await scene('kitchen60',{daughter:1});
